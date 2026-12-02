@@ -43,6 +43,7 @@ export interface ClientReview {
   author: string;
   quote: string;
   visitFocus: string;
+  rating: 1 | 2 | 3 | 4 | 5;
 }
 
 export interface PortfolioWork {
@@ -74,7 +75,11 @@ export const STUDIO_INFO = {
   email: 'ashtrobeautylab@gmail.com',
   bookingUrl:
     'https://book.squareup.com/appointments/nb9yz36emfn9jd/location/LJTQFSAWA44BD?buttonTextColor=000000&color=d4c7b4&locale=en&referrer=so',
-  bilingualNote: 'Se habla español',
+  instagramUrl: 'https://www.instagram.com/ashtrobeautylab/',
+  facebookUrl: 'https://www.facebook.com/p/Ashtro-Beauty-Lab-61568526303280/',
+  googleReviewsUrl:
+    'https://www.google.com/maps/place/Ashtro+Beauty+Lab/data=!4m2!3m1!1s0x0:0x7e78bc21f67ac59a',
+  bilingualNote: 'Español',
   hours: [
     { day: 'Monday', time: '8:00 AM – 5:00 PM' },
     { day: 'Tuesday – Friday', time: '9:00 AM – 6:00 PM' },
@@ -417,17 +422,34 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     author: 'Ashley O.',
     visitFocus: 'Studio Vibe & Nails',
     quote: 'Amoooo el buen ambiente que se percibe en el salon...',
+    rating: 5,
   },
   {
     id: 'review-2',
     author: 'Laura S.',
     visitFocus: 'Care & Communication',
     quote: "Love the service, communication and treatment you get at ABL! You can't go wrong. I'll recommend it every time.",
+    rating: 5,
   },
   {
     id: 'review-3',
     author: 'Suzette M.',
     visitFocus: 'Brooklyn Client',
     quote: "ABL is the best around! Don't hesitate book now!",
+    rating: 5,
+  },
+  {
+    id: 'review-4',
+    author: 'Lee Rodriguez',
+    visitFocus: 'Google review · Stylist, atmosphere & prices',
+    quote: 'Top stylist, great atmosphere & prices.',
+    rating: 5,
+  },
+  {
+    id: 'review-5',
+    author: 'Lilly DB',
+    visitFocus: 'Google review · Studio atmosphere',
+    quote: 'The vibe is trendy, hip, chill with great music.',
+    rating: 5,
   },
 ];

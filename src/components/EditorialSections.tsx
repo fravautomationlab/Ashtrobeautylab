@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Facebook, Instagram, Star } from 'lucide-react';
 import {
   CLIENT_REVIEWS,
   PORTFOLIO_WORK,
@@ -70,7 +70,7 @@ export function SpaceStandardsSection() {
             </div>
             <div className="py-5">
               <h3 className="text-lg font-semibold text-[#14110F]">
-                Se habla español
+                Español
               </h3>
               <p className="mt-1.5 text-base text-[#2E2723] leading-relaxed">
                 Bilingual artists across our chairs so you can explain the exact shape, tone, or cut you want comfortably.
@@ -331,6 +331,15 @@ export function ReviewsSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               >
+                <div
+                  role="img"
+                  aria-label={`${activeReview.rating} out of 5 Google stars`}
+                  className="mb-3 flex items-center gap-1 text-[#F4B400]"
+                >
+                  {Array.from({ length: activeReview.rating }, (_, index) => (
+                    <Star key={index} className="h-4 w-4 fill-current" aria-hidden="true" />
+                  ))}
+                </div>
                 <span className="font-display text-6xl leading-none text-[#C4A89A]" aria-hidden="true">“</span>
                 <p className="font-display text-3xl md:text-4xl lg:text-5xl text-[#14110F] leading-[1.18] -mt-5">
                   {activeReview.quote}
@@ -390,12 +399,27 @@ export function ReviewsSection() {
             </div>
           </div>
         </div>
+
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#14110F]/15 pt-6">
+          <p className="text-base text-[#2E2723]">Enjoyed your visit? Share your experience.</p>
+          <a
+            href={STUDIO_INFO.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#14110F] hover:text-[#5C3A2E] border-b border-[#14110F]/40 hover:border-[#5C3A2E] pb-1"
+          >
+            Leave a Google review
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
 }
 
 export function ReviewsAndVisitSection() {
+  const mapQuery = encodeURIComponent(`${STUDIO_INFO.addressLine}, ${STUDIO_INFO.cityStateZip}`);
+
   return (
     <section
       id="visit"
@@ -403,8 +427,8 @@ export function ReviewsAndVisitSection() {
       className="bg-[#211D1A] text-[#FAF9F7] py-20 md:py-28 px-6 md:px-10"
     >
       <div className="max-w-[1280px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-0">
-          <div className="lg:col-span-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-0">
+          <div className="lg:col-span-5">
             <div className="p-8 md:p-10 bg-[#2B2521] border border-[#FAF9F7]/15 h-full flex flex-col justify-between gap-8">
               <div className="space-y-6">
                 <div>
@@ -471,6 +495,15 @@ export function ReviewsAndVisitSection() {
               </div>
             </div>
           </div>
+          <div className="lg:col-span-7 min-h-[360px] lg:min-h-0 border border-[#FAF9F7]/15 bg-[#2B2521] overflow-hidden">
+            <iframe
+              title={`Google Maps location for ${STUDIO_INFO.name}`}
+              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              className="h-full min-h-[360px] w-full border-0"
+            />
+          </div>
         </div>
 
         <footer className="pt-10 md:pt-12 text-[#E8E0D6]">
@@ -485,6 +518,26 @@ export function ReviewsAndVisitSection() {
               <p className="mt-3 max-w-sm text-base leading-relaxed">
                 Nails, hair, and thoughtful care—right here in Brooklyn.
               </p>
+              <div className="mt-5 flex items-center gap-4 text-[#E4C3B6]">
+                <a
+                  href={STUDIO_INFO.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Ashtro Beauty Lab on Instagram"
+                  className="hover:text-[#FAF9F7] transition-colors"
+                >
+                  <Instagram className="h-7 w-7" aria-hidden="true" />
+                </a>
+                <a
+                  href={STUDIO_INFO.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Ashtro Beauty Lab on Facebook"
+                  className="hover:text-[#FAF9F7] transition-colors"
+                >
+                  <Facebook className="h-7 w-7" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             <nav aria-label="Footer navigation" className="md:col-span-3">

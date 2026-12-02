@@ -18,7 +18,7 @@ export function Header() {
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-[#FAF9F7]/95 backdrop-blur-sm border-b border-[#14110F]/15">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-10 h-18 flex items-center justify-between gap-6">
+      <div className="max-w-[1280px] mx-auto pl-0 pr-6 md:pr-10 h-18 flex items-center justify-between gap-6">
         <a
           href="#top"
           className="font-display text-2xl md:text-[28px] tracking-tight text-[#14110F] font-semibold whitespace-nowrap shrink-0"
