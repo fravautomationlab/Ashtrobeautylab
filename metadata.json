@@ -1,0 +1,6 @@
+{
+  "name": "Ashtro Beauty Lab",
+  "description": "Sculpted nails, dimensional hair color, and restorative esthetics at 7405 Memphis Ave in Brooklyn, Ohio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
